@@ -1,0 +1,112 @@
+import { useState, useEffect } from "react";
+import { useSession } from "next-auth/react";
+
+export default function InviteCode() {
+  const { data: session } = useSession();
+  const [inviteCode, setInviteCode] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+  
+  // Load cached invite code on initial render
+  useEffect(() => {
+    const cachedCode = localStorage.getItem("inviteCode");
+    if (cachedCode) {
+      setInviteCode(cachedCode);
+    }
+  }, []);
+  
+  async function fetchInviteCode() {
+    if (!session) return;
+    
+    setLoading(true);
+    setError(null);
+    
+    try {
+      const response = await fetch("/api/auth/invite");
+      
+      if (!response.ok) {
+        const data = await response.json();
+        if (response.status === 403) {
+          setError("You don't have the required Discord role to get an invite code.");
+        } else if (response.status === 404) {
+          setError("No available invite codes found.");
+        } else {
+          setError(data.error || "Failed to fetch invite code.");
+        }
+        setInviteCode(null);
+        return;
+      }
+      
+      const data = await response.json();
+      setInviteCode(data.inviteCode);
+      
+      // Cache the invite code
+      localStorage.setItem("inviteCode", data.inviteCode);
+    } catch (err) {
+      setError("An error occurred while fetching your invite code.");
+      setInviteCode(null);
+    } finally {
+      setLoading(false);
+    }
+  }
+  
+  useEffect(() => {
+    // Only fetch if no cached code exists
+    if (session && !inviteCode) {
+      fetchInviteCode();
+    }
+  }, [session, inviteCode]);
+  
+  if (!session) return null;
+  
+  return (
+    <div className="mt-6 p-6 bg-gradient-to-br from-pink-50 to-white rounded-xl shadow-lg border border-pink-100 max-w-md mx-auto">
+      <h2 className="text-xl font-bold mb-4 text-pink-700">Your Invite Code For Poker Event</h2>
+      
+      {loading && (
+        <div className="flex justify-center my-4">
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-pink-500"></div>
+        </div>
+      )}
+      
+      {error && (
+        <div className="text-red-500 font-medium mb-4 p-3 bg-red-50 rounded-lg border border-red-100 text-sm">
+          {error}
+        </div>
+      )}
+      
+      {inviteCode && (
+        <div className="space-y-4">
+          <div className="bg-pink-200 p-4 rounded-lg shadow-inner border-2 border-pink-300">
+            <span className="font-mono text-lg text-pink-800 font-bold block text-center">{inviteCode}</span>
+            <button
+              onClick={() => {
+                navigator.clipboard.writeText(inviteCode);
+              }}
+              className="mt-2 w-full bg-pink-500 hover:bg-pink-600 text-white py-1.5 px-3 rounded-lg transition-colors duration-200 shadow-sm text-sm"
+            >
+              Copy
+            </button>
+          </div>
+          <p className="text-red-600 text-sm font-bold bg-red-50 p-3 rounded-lg border border-red-200 uppercase">
+            ⚠️ WARNING: THIS IS YOUR PERSONAL INVITE CODE. SHARING THIS CODE IS STRICTLY FORBIDDEN. YOU MAY BE BANNED WITHOUT APPEAL IF DISCOVERED.
+          </p>
+          <div className="flex justify-end">
+            <div className="flex flex-col items-end">
+              <button
+                onClick={fetchInviteCode}
+                className="flex items-center bg-pink-400 hover:bg-pink-500 text-white py-1.5 px-3 rounded-lg transition-colors duration-200 shadow-sm text-sm"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Refresh
+              </button>
+              <span className="text-xs text-pink-600 mt-1 italic">Refresh ONLY if code displayed for previous event / displayed code is expired</span>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+} 
