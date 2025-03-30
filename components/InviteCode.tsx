@@ -7,6 +7,8 @@ export default function InviteCode() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   
+  const pokerEventLink = "https://www.pokernow.club/mtt/djjdjdj-AShK7KjAm0";
+  
   // Load cached invite code on initial render
   useEffect(() => {
     const cachedCode = localStorage.getItem("inviteCode");
@@ -88,6 +90,36 @@ export default function InviteCode() {
               Copy
             </button>
           </div>
+          
+          <div className="bg-pink-100 p-4 rounded-lg shadow-sm border border-pink-200 mt-4">
+            <h3 className="text-sm font-semibold text-pink-700 mb-2">Poker Event Link</h3>
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-pink-800 truncate flex-1">{pokerEventLink}</span>
+              <div className="flex space-x-2">
+                <button
+                  onClick={() => {
+                    navigator.clipboard.writeText(pokerEventLink);
+                  }}
+                  className="bg-pink-400 hover:bg-pink-500 text-white px-3 py-1.5 rounded-lg transition-colors duration-200 shadow-sm text-sm flex items-center"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-12a2 2 0 00-2-2h-2M8 5a2 2 0 002-2h4a2 2 0 002 2M8 5a2 2 0 012-2h4a2 2 0 012 2" />
+                  </svg>
+                  Copy
+                </button>
+                <button
+                  onClick={() => window.open(pokerEventLink, '_blank')}
+                  className="bg-pink-500 hover:bg-pink-600 text-white px-3 py-1.5 rounded-lg transition-colors duration-200 shadow-sm text-sm flex items-center"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                  Open
+                </button>
+              </div>
+            </div>
+          </div>
+
           <p className="text-red-600 text-sm font-bold bg-red-50 p-3 rounded-lg border border-red-200 uppercase">
             ⚠️ WARNING: THIS IS YOUR PERSONAL INVITE CODE. SHARING THIS CODE IS STRICTLY FORBIDDEN. YOU MAY BE BANNED WITHOUT APPEAL IF DISCOVERED.
           </p>
