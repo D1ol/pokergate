@@ -1,6 +1,6 @@
 import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
-import { authOptions } from "../[...nextauth]/route";
+import { authOptions } from "../[...nextauth]/options";
 import { getUserDataAndCheckRole } from "@/app/utils/discord";
 import { getInviteCodeForUser } from "@/app/utils/invites";
 const DEFAULT_EVENT_ID = "1";
