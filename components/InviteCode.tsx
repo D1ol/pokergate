@@ -28,7 +28,7 @@ export default function InviteCode() {
       if (!response.ok) {
         const data = await response.json();
         if (response.status === 403) {
-          setError("You don't have the required Discord role to get an invite code. OR getting rate limited.");
+          setError("You don't have the required Discord role to get an invite code OR clicking refresh too often.");
         } else if (response.status === 404) {
           setError("No available invite codes found.");
         } else {
