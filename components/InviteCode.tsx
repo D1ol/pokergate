@@ -9,7 +9,6 @@ export default function InviteCode() {
   
   const pokerEventLink = "https://www.pokernow.club/mtt/djjdjdj-AShK7KjAm0";
   
-  // Load cached invite code on initial render
   useEffect(() => {
     const cachedCode = localStorage.getItem("inviteCode");
     if (cachedCode) {
@@ -29,7 +28,7 @@ export default function InviteCode() {
       if (!response.ok) {
         const data = await response.json();
         if (response.status === 403) {
-          setError("You don't have the required Discord role to get an invite code.");
+          setError("You don't have the required Discord role to get an invite code. OR getting rate limited.");
         } else if (response.status === 404) {
           setError("No available invite codes found.");
         } else {
