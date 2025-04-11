@@ -7,13 +7,33 @@ export default function InviteCode() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   
-  const pokerEventLink = "https://www.pokernow.club/mtt/succinct-poker-7-giePxhFakf";
+  const pokerEventLink = "https://www.pokernow.club/mtt/succinct-poker-8-sR19Q0iSW8";
   
   useEffect(() => {
-    const cachedCode = localStorage.getItem("inviteCode");
-    if (cachedCode) {
-      setInviteCode(cachedCode);
+    async function checkCache() {
+      try {
+        const cache = await caches.open('invite-cache');
+        const response = await cache.match('invite-code');
+        
+        if (response) {
+          const data = await response.json();
+          const timestamp = data.timestamp;
+          const now = Date.now();
+          
+          // Check if cache is less than 24 hours old
+          if (now - timestamp < 24 * 60 * 60 * 1000) {
+            setInviteCode(data.code);
+          } else {
+            // Cache expired, delete it
+            await cache.delete('invite-code');
+          }
+        }
+      } catch (err) {
+        console.error('Error checking cache:', err);
+      }
     }
+    
+    checkCache();
   }, []);
   
   async function fetchInviteCode() {
@@ -41,8 +61,13 @@ export default function InviteCode() {
       const data = await response.json();
       setInviteCode(data.inviteCode);
       
-      // Cache the invite code
-      localStorage.setItem("inviteCode", data.inviteCode);
+      // Cache the invite code with timestamp
+      const cache = await caches.open('invite-cache');
+      const cacheData = {
+        code: data.inviteCode,
+        timestamp: Date.now()
+      };
+      await cache.put('invite-code', new Response(JSON.stringify(cacheData)));
     } catch (err) {
       setError("An error occurred while fetching your invite code.");
       setInviteCode(null);
