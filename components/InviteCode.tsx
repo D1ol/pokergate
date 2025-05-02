@@ -7,7 +7,7 @@ export default function InviteCode() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   
-  const pokerEventLink = "https://www.pokernow.club/mtt/succinct-poker-10-MdLsY8xnKI";
+  const pokerEventLink = "https://www.pokernow.club/mtt/succinct-poker-11-_HGnDB0uws";
   
   useEffect(() => {
     async function checkCache() {
