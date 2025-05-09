@@ -7,7 +7,7 @@ export default function InviteCode() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   
-  const pokerEventLink = "https://www.pokernow.club/mtt/succinct-poker-11-_HGnDB0uws";
+  const pokerEventLink = "https://www.pokernow.club/mtt/succinct-poker-12-QZ74ibUp4B";
   
   useEffect(() => {
     async function checkCache() {
@@ -89,27 +89,32 @@ export default function InviteCode() {
     <div className="mt-6 p-6 bg-gradient-to-br from-pink-50 to-white rounded-xl shadow-lg border border-pink-100 max-w-md mx-auto">
       <h2 className="text-xl font-bold mb-4 text-pink-700">Your Invite Code For Poker Event</h2>
       
-      {loading && (
-        <div className="flex justify-center my-4">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-pink-500"></div>
-        </div>
-      )}
-      
       {error && (
         <div className="text-red-500 font-medium mb-4 p-3 bg-red-50 rounded-lg border border-red-100 text-sm">
           {error}
         </div>
       )}
       
-      {inviteCode && (
+      {loading && !inviteCode ? (
+        <div className="bg-pink-200 p-4 rounded-lg shadow-inner border-2 border-pink-300 flex justify-center items-center h-16">
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-pink-500"></div>
+        </div>
+      ) : inviteCode ? (
         <div className="space-y-4">
           <div className="bg-pink-200 p-4 rounded-lg shadow-inner border-2 border-pink-300">
-            <span className="font-mono text-lg text-pink-800 font-bold block text-center">{inviteCode}</span>
+            {loading ? (
+              <div className="flex justify-center items-center h-8">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-pink-500"></div>
+              </div>
+            ) : (
+              <span className="font-mono text-lg text-pink-800 font-bold block text-center">{inviteCode}</span>
+            )}
             <button
               onClick={() => {
                 navigator.clipboard.writeText(inviteCode);
               }}
-              className="mt-2 w-full bg-pink-500 hover:bg-pink-600 text-white py-1.5 px-3 rounded-lg transition-colors duration-200 shadow-sm text-sm"
+              disabled={loading}
+              className={`mt-2 w-full ${loading ? 'bg-pink-400' : 'bg-pink-500 hover:bg-pink-600'} text-white py-1.5 px-3 rounded-lg transition-colors duration-200 shadow-sm text-sm`}
             >
               Copy
             </button>
@@ -124,7 +129,8 @@ export default function InviteCode() {
                   onClick={() => {
                     navigator.clipboard.writeText(pokerEventLink);
                   }}
-                  className="bg-pink-400 hover:bg-pink-500 text-white px-3 py-1.5 rounded-lg transition-colors duration-200 shadow-sm text-sm flex items-center"
+                  disabled={loading}
+                  className={`bg-pink-400 hover:bg-pink-500 text-white px-3 py-1.5 rounded-lg transition-colors duration-200 shadow-sm text-sm flex items-center ${loading ? 'opacity-70' : ''}`}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-12a2 2 0 00-2-2h-2M8 5a2 2 0 002-2h4a2 2 0 002 2M8 5a2 2 0 012-2h4a2 2 0 012 2" />
@@ -133,7 +139,8 @@ export default function InviteCode() {
                 </button>
                 <button
                   onClick={() => window.open(pokerEventLink, '_blank')}
-                  className="bg-pink-500 hover:bg-pink-600 text-white px-3 py-1.5 rounded-lg transition-colors duration-200 shadow-sm text-sm flex items-center"
+                  disabled={loading}
+                  className={`bg-pink-500 hover:bg-pink-600 text-white px-3 py-1.5 rounded-lg transition-colors duration-200 shadow-sm text-sm flex items-center ${loading ? 'opacity-70' : ''}`}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -162,7 +169,7 @@ export default function InviteCode() {
             </div>
           </div>
         </div>
-      )}
+      ) : null}
     </div>
   );
 } 
