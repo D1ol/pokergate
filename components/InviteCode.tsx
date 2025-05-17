@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useSession } from "next-auth/react";
+import { useSession, signOut } from "next-auth/react";
 
 export default function InviteCode() {
   const { data: session } = useSession();
@@ -7,7 +7,7 @@ export default function InviteCode() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   
-  const pokerEventLink = "https://www.pokernow.club/mtt/succinct-poker-13-Rp3jFQ_lLF";
+  const pokerEventLink = "https://www.pokernow.club/mtt/succinct-poker-14-9Yn-QFfcdC";
   
   useEffect(() => {
     async function checkCache() {
@@ -24,8 +24,9 @@ export default function InviteCode() {
           if (now - timestamp < 24 * 60 * 60 * 1000) {
             setInviteCode(data.code);
           } else {
-            // Cache expired, delete it
+            // Cache expired, delete it and sign out user
             await cache.delete('invite-code');
+            signOut();
           }
         }
       } catch (err) {
