@@ -48,6 +48,9 @@ NEXTAUTH_SECRET=your_nextauth_secret_key
 
 # Custom
 NEXT_PUBLIC_APP_NAME=Discord Invite App
+
+# Poker Event
+POKER_EVENT_LINK=https://www.pokernow.club/mtt/succinct-poker-15-aCmHvvxDjv
 ```
 
 ### Installation

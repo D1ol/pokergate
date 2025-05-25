@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "-": "^0.0.1",
-    "dotenv": "^16.4.7",
+    "dotenv": "^16.5.0",
     "drizzle-kit": "^0.30.6",
     "drizzle-orm": "^0.41.0",
     "next": "15.2.4",
