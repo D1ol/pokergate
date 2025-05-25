@@ -1,28 +1,13 @@
 import { useState, useEffect } from "react";
 import { useSession, signOut } from "next-auth/react";
-import { getPokerEventLink } from "../app/utils/poker";
 
 export default function InviteCode() {
   const { data: session } = useSession();
   const [inviteCode, setInviteCode] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const [pokerEventLink, setPokerEventLink] = useState<string>("");
   
-  // Load poker event link on component mount
-  useEffect(() => {
-    async function loadPokerEventLink() {
-      try {
-        const link = await getPokerEventLink();
-        setPokerEventLink(link);
-      } catch (err) {
-        console.error('Error loading poker event link:', err);
-        setPokerEventLink("nan");
-      }
-    }
-    
-    loadPokerEventLink();
-  }, []);
+  const pokerEventLink = "https://www.pokernow.club/mtt/succinct-poker-15-aCmHvvxDjv";
   
   useEffect(() => {
     async function checkCache() {
