@@ -7,7 +7,7 @@ export default function InviteCode() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   
-  const pokerEventLink = "https://www.pokernow.club/mtt/succinct-poker-15-aCmHvvxDjv";
+  const pokerEventLink = "https://www.pokernow.club/mtt/succinct-pookerr-Xv8aqz4_FB";
   
   useEffect(() => {
     async function checkCache() {
@@ -49,7 +49,7 @@ export default function InviteCode() {
       if (!response.ok) {
         const data = await response.json();
         if (response.status === 403) {
-          setError("You don't have the required Discord role to get an invite code OR clicking refresh too often.");
+          setError("You are not eligible OR clicking refresh too often.");
         } else if (response.status === 404) {
           setError("No available invite codes found.");
         } else {
