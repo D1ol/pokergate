@@ -49,14 +49,14 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: "Could not retrieve Discord ID" }, { status: 500 });
     }
 
-    // Проверяем количество сообщений пользователя
-    const { valid: hasEnoughMessages, totalMessages } = await checkUserMessages(discordId);
+    // // Проверяем количество сообщений пользователя
+    // const { valid: hasEnoughMessages, totalMessages } = await checkUserMessages(discordId);
     
-    if (!hasEnoughMessages) {
-      return NextResponse.json({ 
-        error: `Insufficient message count. You have ${totalMessages} messages, but need more than 300 to access invite codes.` 
-      }, { status: 403 });
-    }
+    // if (!hasEnoughMessages) {
+    //   return NextResponse.json({ 
+    //     error: `Insufficient message count. You have ${totalMessages} messages, but need more than 300 to access invite codes.` 
+    //   }, { status: 403 });
+    // }
 
     const { searchParams } = new URL(request.url);
     const eventId = searchParams.get("eventId") || DEFAULT_EVENT_ID;
